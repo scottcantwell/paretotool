@@ -108,9 +108,9 @@ namespace ParetoTool.Resources {
         /// <summary>
         ///   Looks up a localized string similar to .
         /// </summary>
-        internal static string String2 {
+        internal static string RELEASE_NOTES_URL {
             get {
-                return ResourceManager.GetString("String2", resourceCulture);
+                return ResourceManager.GetString("RELEASE_NOTES_URL", resourceCulture);
             }
         }
     }

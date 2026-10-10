@@ -125,7 +125,7 @@ public partial class MainWindow : Window
             if (loadedProject != null)
             {
 
-                Title = $"ParetoTool - {loadedProject.Name}";
+                Title = $"{ParetoTool.Resources.Application.APP_NAME} - {loadedProject.Name}";
 
                 Models.ParetoTool.AddProject(loadedProject);
                 InputItems.Clear();

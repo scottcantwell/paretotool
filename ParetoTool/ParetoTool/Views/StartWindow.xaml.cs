@@ -21,32 +21,32 @@ public partial class StartWindow : Window
             ParetoTool.Resources.StartWindow.START_WINDOW_RECENT_ITEMS_FILENAME);
 
     /// <summary>
-    /// 
+    /// The group that contains the items that were accessed today.
     /// </summary>
     RecentGroup? todayGroup =  null;
 
     /// <summary>
-    /// 
+    /// The group that contains the items that were accessed yesterday.
     /// </summary>
     RecentGroup? yesterdayGroup =  null;
 
     /// <summary>
-    /// 
+    /// The group that contains the items that were accessed this week.
     /// </summary>
     RecentGroup? thisWeekGroup = null;
 
     /// <summary>
-    /// 
+    /// The group that contains the items that were accessed this month.
     /// </summary>
     RecentGroup? thisMonthGroup = null;
 
     /// <summary>
-    /// 
+    /// The group that contains the items that were accessed at an older date.
     /// </summary>
     RecentGroup? olderGroup  = null;
 
     /// <summary>
-    /// 
+    /// The group that contains the items that were pinned.
     /// </summary>
     RecentGroup? pinnedGroup = null;
 
