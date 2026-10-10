@@ -97,11 +97,11 @@ namespace ParetoTool.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to jm.
+        ///   Looks up a localized string similar to mruprojects.json.
         /// </summary>
-        internal static string PROJECT_FILES_FILTER {
+        internal static string MRU_FILE_NAME {
             get {
-                return ResourceManager.GetString("PROJECT_FILES_FILTER", resourceCulture);
+                return ResourceManager.GetString("MRU_FILE_NAME", resourceCulture);
             }
         }
         

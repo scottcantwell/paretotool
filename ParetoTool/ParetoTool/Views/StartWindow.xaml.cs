@@ -20,6 +20,7 @@ public partial class StartWindow : Window
 
     public StartWindow(bool showContinueButton = false)
     {
+       
         FocusSearchCommand = new RelayCommand(() => SearchBox.Focus());
         InitializeComponent();
         DataContext = this;

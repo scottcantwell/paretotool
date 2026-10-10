@@ -61,7 +61,7 @@ namespace ParetoTool.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Pareto Project Files (*.pareto)|*.pareto|All files (*.*)|*.*.
+        ///   Looks up a localized string similar to Pareto Studio Project Files (*.pareto)|*.pareto|All files (*.*)|*.*.
         /// </summary>
         internal static string FILE_DIALOG_PROJECT_FILE_FILTER {
             get {

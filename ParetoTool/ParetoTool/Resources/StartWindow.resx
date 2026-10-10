@@ -124,10 +124,10 @@
     <value>Pinned</value>
   </data>
   <data name="START_WINDOW_RECENT_ITEMS_FIELNAME" xml:space="preserve">
-    <value>RecentItems.json</value>
+    <value>recentItems.json</value>
   </data>
   <data name="START_WINDOW_RECENT_SEARCHES_FILENAME" xml:space="preserve">
-    <value>RecentSearches.json</value>
+    <value>recentsearches.json</value>
   </data>
   <data name="START_WINDOW_DIRECTORY_NAME" xml:space="preserve">
     <value>startwindow</value>

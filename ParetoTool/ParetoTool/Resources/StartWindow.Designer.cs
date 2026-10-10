@@ -88,7 +88,7 @@ namespace ParetoTool.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to RecentItems.json.
+        ///   Looks up a localized string similar to recentItems.json.
         /// </summary>
         internal static string START_WINDOW_RECENT_ITEMS_FIELNAME {
             get {
@@ -97,7 +97,7 @@ namespace ParetoTool.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to RecentSearches.json.
+        ///   Looks up a localized string similar to recentsearches.json.
         /// </summary>
         internal static string START_WINDOW_RECENT_SEARCHES_FILENAME {
             get {

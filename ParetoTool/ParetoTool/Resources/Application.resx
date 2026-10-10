@@ -126,13 +126,13 @@
   <data name="APP_PROJECTS_DEFAULT_DIRECTORY" xml:space="preserve">
     <value>ParetoStudio\Projects</value>
   </data>
-  <data name="PROJECT_FILES_FILTER" xml:space="preserve">
-    <value>jm</value>
-  </data>
   <data name="APP_PROJECTS_DEFAULT_DIRECTORY_PATH" xml:space="preserve">
     <value>%USERPROFILE%\Documents</value>
   </data>
   <data name="String2" xml:space="preserve">
     <value />
+  </data>
+  <data name="MRU_FILE_NAME" xml:space="preserve">
+    <value>mruprojects.json</value>
   </data>
 </root>

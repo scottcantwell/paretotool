@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="FILE_DIALOG_PROJECT_FILE_FILTER" xml:space="preserve">
-    <value>Pareto Project Files (*.pareto)|*.pareto|All files (*.*)|*.*</value>
+    <value>Pareto Studio Project Files (*.pareto)|*.pareto|All files (*.*)|*.*</value>
   </data>
   <data name="OPEN_FILE_DIALOG_TITLE" xml:space="preserve">
     <value>Open Pareto Studio Project</value>
