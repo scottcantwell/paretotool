@@ -5,6 +5,8 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Shapes;
+using ParetoTool.Resources;
+using Application = System.Windows.Application;
 
 namespace ParetoTool.Views;
 
@@ -12,11 +14,22 @@ public partial class StartWindow : Window
 {
     private readonly List<RecentGroup> _all = new();
     public ICommand FocusSearchCommand { get; }
-    public string SelectedItemPath { get; private set; }
+    public string? SelectedItemPath { get; private set; }
     private RecentItems recentItems = new RecentItems(Enumerable.Empty<RecentItemData>());
     private string startwindowitemscompletepath => System.IO.Path.Combine(ParetoTool.Resources.Application.APP_FILES_PATH,
             ParetoTool.Resources.StartWindow.START_WINDOW_RECENT_ITEMS_FIELNAME);
 
+    RecentGroup? todayGroup =  null;
+
+    RecentGroup? yesterdayGroup =  null;
+
+    RecentGroup? thisWeekGroup = null;
+
+    RecentGroup? thisMonthGroup = null;
+
+    RecentGroup? olderGroup  = null;
+
+    RecentGroup? pinnedGroup = null;
 
     public StartWindow(bool showContinueButton = false)
     {
@@ -33,19 +46,6 @@ public partial class StartWindow : Window
 
     private void LoadData()
     {
-
-        
-        var todayGroup = new RecentGroup("Today", new List<RecentItem>());
-
-        var yesterdayGroup = new RecentGroup("Yesterday", new List<RecentItem>());
-
-        var thisWeekGroup = new RecentGroup("This week", new List<RecentItem>());
-
-        var thisMonthGroup = new RecentGroup("This month", new List<RecentItem>());
-
-        var olderGroup = new RecentGroup("Older", new List<RecentItem>());
-
-        var pinnedGroup = new RecentGroup("Pinned", new List<RecentItem>());
 
         recentItems.LoadItems(startwindowitemscompletepath);
 
@@ -68,31 +68,31 @@ public partial class StartWindow : Window
             if (item == null)
                 continue;
 
-            pinnedGroup = new RecentGroup("Pinned", group.Items.Where(x => x.IsPinned).ToList());
+            pinnedGroup = new RecentGroup(ParetoTool.Resources.StartWindow.PINNED_GROUP_NAME, [.. group.Items.Where(x => x.IsPinned)]);
             if (pinnedGroup.Items.Count > 0)
                 _all.Add(pinnedGroup);
 
-            todayGroup = new RecentGroup("Today", group.Items.Except(pinnedGroup.Items).Where(x => DateTime.TryParse(x.LastAccessed, out var dt)
+            todayGroup = new RecentGroup(ParetoTool.Resources.StartWindow.TODAY_GROUP_NAME, group.Items.Except(pinnedGroup.Items).Where(x => DateTime.TryParse(x.LastAccessed, out var dt)
                                                                                                    && dt.Day == DateTime.Now.Day).ToList());
             if (todayGroup.Items.Count > 0)
                 _all.Add(todayGroup);
 
-            yesterdayGroup = new RecentGroup("Yesterday", group.Items.Except(pinnedGroup.Items).Except(todayGroup.Items).Where(x => DateTime.TryParse(x.LastAccessed, out var dt)
+            yesterdayGroup = new RecentGroup(ParetoTool.Resources.StartWindow.YESTERDAY_GROUP_NAME, group.Items.Except(pinnedGroup.Items).Except(todayGroup.Items).Where(x => DateTime.TryParse(x.LastAccessed, out var dt)
                                                                                                                                     && dt.Date == DateTime.Now.Date.AddDays(-1)).ToList());
             if (yesterdayGroup.Items.Count > 0)
                 _all.Add(yesterdayGroup);
 
-            thisWeekGroup = new RecentGroup("This week", group.Items.Except(pinnedGroup.Items).Except(todayGroup.Items).Except(yesterdayGroup.Items).Where(x => DateTime.TryParse(x.LastAccessed, out var dt)
+            thisWeekGroup = new RecentGroup(ParetoTool.Resources.StartWindow.THIS_WEEK_GROUP_NAME, group.Items.Except(pinnedGroup.Items).Except(todayGroup.Items).Except(yesterdayGroup.Items).Where(x => DateTime.TryParse(x.LastAccessed, out var dt)
                                                                                                                                                      && dt >= DateTime.Now.AddDays(-7)).ToList());
             if (thisWeekGroup.Items.Count > 0)
                 _all.Add(thisWeekGroup);
 
-            thisMonthGroup = new RecentGroup("This month", group.Items.Except(pinnedGroup.Items).Except(todayGroup.Items).Except(yesterdayGroup.Items).Except(thisWeekGroup.Items).ToList().Where(x => DateTime.TryParse(x.LastAccessed, out var dt)
+            thisMonthGroup = new RecentGroup(ParetoTool.Resources.StartWindow.THIS_MONTH_GROUP_NAME, group.Items.Except(pinnedGroup.Items).Except(todayGroup.Items).Except(yesterdayGroup.Items).Except(thisWeekGroup.Items).ToList().Where(x => DateTime.TryParse(x.LastAccessed, out var dt)
                                                                                                                                                                                             && dt.Month == DateTime.Now.Month && dt.Year == DateTime.Now.Year).ToList());
             if (thisMonthGroup.Items.Count > 0)
                 _all.Add(thisMonthGroup);
 
-            olderGroup = new RecentGroup("Older", group.Items.Except(pinnedGroup.Items).Except(todayGroup.Items).Except(yesterdayGroup.Items).Except(thisWeekGroup.Items).Except(thisMonthGroup.Items).ToList().Where(x => DateTime.TryParse(x.LastAccessed, out var dt) && dt < DateTime.Now.AddMonths(-1)).ToList());
+            olderGroup = new RecentGroup(ParetoTool.Resources.StartWindow.OLDER_GROUP_NAME, group.Items.Except(pinnedGroup.Items).Except(todayGroup.Items).Except(yesterdayGroup.Items).Except(thisWeekGroup.Items).Except(thisMonthGroup.Items).ToList().Where(x => DateTime.TryParse(x.LastAccessed, out var dt) && dt < DateTime.Now.AddMonths(-1)).ToList());
 
             if (olderGroup.Items.Count > 0)
                 _all.Add(olderGroup);
@@ -228,7 +228,7 @@ public partial class StartWindow : Window
         for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
         {
             var child = VisualTreeHelper.GetChild(root, i);
-            if (child is System.Windows.Shapes.Path path && path.RenderTransform is RotateTransform)
+            if (child is Path path && path.RenderTransform is RotateTransform)
                 return path;
             var nested = FindChevron(child);
             if (nested != null)
@@ -240,7 +240,7 @@ public partial class StartWindow : Window
 
     private static void AnimateSection(FrameworkElement items, bool expanding)
     {
-        items.BeginAnimation(FrameworkElement.HeightProperty, null);
+        items.BeginAnimation(HeightProperty, null);
 
         if (expanding)
         {
@@ -252,7 +252,7 @@ public partial class StartWindow : Window
             if (width <= 1 && items.Parent is FrameworkElement parent)
                 width = parent.ActualWidth;
 
-            items.Measure(new System.Windows.Size(Math.Max(width, 1), double.PositiveInfinity));
+            items.Measure(new Size(Math.Max(width, 1), double.PositiveInfinity));
             var target = items.DesiredSize.Height;
             if (target <= 0)
                 target = items.ActualHeight;
@@ -264,10 +264,10 @@ public partial class StartWindow : Window
             };
             anim.Completed += (_, _) =>
             {
-                items.BeginAnimation(FrameworkElement.HeightProperty, null);
+                items.BeginAnimation(HeightProperty, null);
                 items.Height = double.NaN;
             };
-            items.BeginAnimation(FrameworkElement.HeightProperty, anim);
+            items.BeginAnimation(HeightProperty, anim);
             return;
         }
 
@@ -286,11 +286,11 @@ public partial class StartWindow : Window
         };
         collapse.Completed += (_, _) =>
         {
-            items.BeginAnimation(FrameworkElement.HeightProperty, null);
+            items.BeginAnimation(HeightProperty, null);
             items.Height = 0;
             items.Visibility = Visibility.Collapsed;
         };
-        items.BeginAnimation(FrameworkElement.HeightProperty, collapse);
+        items.BeginAnimation(HeightProperty, collapse);
     }
 
     private void Maximize_Click(object sender, RoutedEventArgs e)
