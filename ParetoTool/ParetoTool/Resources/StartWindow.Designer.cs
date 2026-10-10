@@ -90,9 +90,9 @@ namespace ParetoTool.Resources {
         /// <summary>
         ///   Looks up a localized string similar to recentItems.json.
         /// </summary>
-        internal static string START_WINDOW_RECENT_ITEMS_FIELNAME {
+        internal static string START_WINDOW_RECENT_ITEMS_FILENAME {
             get {
-                return ResourceManager.GetString("START_WINDOW_RECENT_ITEMS_FIELNAME", resourceCulture);
+                return ResourceManager.GetString("START_WINDOW_RECENT_ITEMS_FILENAME", resourceCulture);
             }
         }
         

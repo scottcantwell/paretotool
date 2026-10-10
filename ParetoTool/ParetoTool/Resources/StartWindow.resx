@@ -123,7 +123,7 @@
   <data name="PINNED_GROUP_NAME" xml:space="preserve">
     <value>Pinned</value>
   </data>
-  <data name="START_WINDOW_RECENT_ITEMS_FIELNAME" xml:space="preserve">
+  <data name="START_WINDOW_RECENT_ITEMS_FILENAME" xml:space="preserve">
     <value>recentItems.json</value>
   </data>
   <data name="START_WINDOW_RECENT_SEARCHES_FILENAME" xml:space="preserve">

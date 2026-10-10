@@ -102,11 +102,11 @@ public partial class MainWindow : Window
     {
         OpenFileDialog openFileDialog = new OpenFileDialog
         {
-            Filter = "Pareto Project Files (*.pareto)|*.pareto|All files (*.*)|*.*",
+            Filter = ParetoTool.Resources.Dialog.FILE_DIALOG_PROJECT_FILE_FILTER,
 
             InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
 
-            Title = "Open Pareto Stuido Project"
+            Title = ParetoTool.Resources.Dialog.OPEN_FILE_DIALOG_TITLE
         };
 
         if (openFileDialog.ShowDialog() == true)

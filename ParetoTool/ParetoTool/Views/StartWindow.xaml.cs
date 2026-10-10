@@ -1,11 +1,12 @@
 ﻿using ParetoTool.Models;
+using ParetoTool.Resources;
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Shapes;
-using ParetoTool.Resources;
 using Application = System.Windows.Application;
 
 namespace ParetoTool.Views;
@@ -17,18 +18,36 @@ public partial class StartWindow : Window
     public string? SelectedItemPath { get; private set; }
     private RecentItems recentItems = new RecentItems(Enumerable.Empty<RecentItemData>());
     private string startwindowitemscompletepath => System.IO.Path.Combine(ParetoTool.Resources.Application.APP_FILES_PATH,
-            ParetoTool.Resources.StartWindow.START_WINDOW_RECENT_ITEMS_FIELNAME);
+            ParetoTool.Resources.StartWindow.START_WINDOW_RECENT_ITEMS_FILENAME);
 
+    /// <summary>
+    /// 
+    /// </summary>
     RecentGroup? todayGroup =  null;
 
+    /// <summary>
+    /// 
+    /// </summary>
     RecentGroup? yesterdayGroup =  null;
 
+    /// <summary>
+    /// 
+    /// </summary>
     RecentGroup? thisWeekGroup = null;
 
+    /// <summary>
+    /// 
+    /// </summary>
     RecentGroup? thisMonthGroup = null;
 
+    /// <summary>
+    /// 
+    /// </summary>
     RecentGroup? olderGroup  = null;
 
+    /// <summary>
+    /// 
+    /// </summary>
     RecentGroup? pinnedGroup = null;
 
     public StartWindow(bool showContinueButton = false)
@@ -87,12 +106,11 @@ public partial class StartWindow : Window
             if (thisWeekGroup.Items.Count > 0)
                 _all.Add(thisWeekGroup);
 
-            thisMonthGroup = new RecentGroup(ParetoTool.Resources.StartWindow.THIS_MONTH_GROUP_NAME, group.Items.Except(pinnedGroup.Items).Except(todayGroup.Items).Except(yesterdayGroup.Items).Except(thisWeekGroup.Items).ToList().Where(x => DateTime.TryParse(x.LastAccessed, out var dt)
-                                                                                                                                                                                            && dt.Month == DateTime.Now.Month && dt.Year == DateTime.Now.Year).ToList());
+            thisMonthGroup = new RecentGroup(ParetoTool.Resources.StartWindow.THIS_MONTH_GROUP_NAME, group.Items.Except(pinnedGroup.Items).Except(todayGroup.Items).Except(yesterdayGroup.Items).Except(thisWeekGroup.Items).ToList().Where(x => DateTime.TryParse(x.LastAccessed, out var dt)                                                                                                                                                                       && dt.Month == DateTime.Now.Month && dt.Year == DateTime.Now.Year).ToList());
             if (thisMonthGroup.Items.Count > 0)
                 _all.Add(thisMonthGroup);
 
-            olderGroup = new RecentGroup(ParetoTool.Resources.StartWindow.OLDER_GROUP_NAME, group.Items.Except(pinnedGroup.Items).Except(todayGroup.Items).Except(yesterdayGroup.Items).Except(thisWeekGroup.Items).Except(thisMonthGroup.Items).ToList().Where(x => DateTime.TryParse(x.LastAccessed, out var dt) && dt < DateTime.Now.AddMonths(-1)).ToList());
+            olderGroup = new RecentGroup(ParetoTool.Resources.StartWindow.OLDER_GROUP_NAME, [.. group.Items.Except(pinnedGroup.Items).Except(todayGroup.Items).Except(yesterdayGroup.Items).Except(thisWeekGroup.Items).Except(thisMonthGroup.Items).ToList().Where(x => DateTime.TryParse(x.LastAccessed, out var dt) && dt < DateTime.Now.AddMonths(-1))]);
 
             if (olderGroup.Items.Count > 0)
                 _all.Add(olderGroup);
@@ -433,8 +451,8 @@ public partial class StartWindow : Window
 
         recentItems.RemoveItem(selectedItem);
 
-        //string startwindowitemscompletepath = System.IO.Path.Combine(ParetoTool.Resources.Application.APP_FILES_PATH, 
-        //    ParetoTool.Resources.StartWindow.START_WINDOW_RECENT_ITEMS_FIELNAME);
+        string startwindowitemscompletepath = System.IO.Path.Combine(ParetoTool.Resources.Application.APP_FILES_PATH,
+            ParetoTool.Resources.StartWindow.START_WINDOW_RECENT_ITEMS_FILENAME);
 
         recentItems.SaveItems(Environment.ExpandEnvironmentVariables(startwindowitemscompletepath));
 
@@ -484,6 +502,17 @@ public partial class StartWindow : Window
         }
 
         Clipboard.SetText(SelectedItemPath);
+
+    }
+
+    private void Hyperlink_RequestNavigate(object sender, System.Windows.Navigation.RequestNavigateEventArgs e)
+    {
+
+        Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri)
+        {
+            UseShellExecute = true
+        });
+        e.Handled = true;
 
     }
 }
