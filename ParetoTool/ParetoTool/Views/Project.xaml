@@ -62,9 +62,9 @@
         <Label Grid.Row="2" Grid.Column="0" x:Name="ProjectTags" Margin="5,2,0,44">Tags:</Label>
         <Label Grid.Row="3" Grid.Column="0" x:Name="ProjectDataSource" Margin="5,0,0,88">Data Source:</Label>
         <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" Margin="5,1,14,89">
-            <CheckBox x:Name="ManualInputCheckBox" Content="Manual Entry"  IsChecked="{Binding IsDataSourceEnabled}" VerticalAlignment="Center" Margin="0,0,5,0"/>
-            <CheckBox x:Name="FileInputCheckBox" Content="File Input" IsChecked="{Binding IsDataSourceEnabled}" VerticalAlignment="Center"/>
-            <CheckBox x:Name="DatabaseInputCheckBox" Content="Database Input" IsChecked="{Binding IsDataSourceEnabled}" VerticalAlignment="Center" Margin="5,0,0,0"/>
+            <RadioButton x:Name="ManualInputCheckBox" Content="Manual Entry"  IsChecked="{Binding IsDataSourceEnabled}" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <RadioButton x:Name="FileInputCheckBox" Content="File Input" IsChecked="{Binding IsDataSourceEnabled}" VerticalAlignment="Center"/>
+            <RadioButton x:Name="DatabaseInputCheckBox" Content="Database Input" IsChecked="{Binding IsDataSourceEnabled}" VerticalAlignment="Center" Margin="5,0,0,0"/>
         </StackPanel>
         <local1:TagEditorControl Grid.Row="2" Grid.Column="1" x:Name="TagEditor" Margin="5,6,14,9" Tags="{Binding Tags}" />
         <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,43,12,35">
