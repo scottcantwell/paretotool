@@ -13,21 +13,25 @@ namespace ParetoTool.Views
         {
             InitializeComponent();
             DataContext = new ProjectViewModel();
+
+            ManualInputCheckBox.IsChecked = true;
+
         }
         public void SaveProject_Click(object sender, RoutedEventArgs e)
         {
+            DialogResult = true;
 
             if (DataContext != null)
             {
 
                 if (!((ProjectViewModel)DataContext).CanSave)
                 {
-                  
+
                     return;
                 
                 }
 
-
+               
                 ((ProjectViewModel)DataContext).SaveProject();
 
 
@@ -82,5 +86,13 @@ namespace ParetoTool.Views
         
         }
 
+        private void ProjectNameTextBox_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        {
+
+            if (ProjectNameTextBox.Text.Length == 0) { SaveButton.IsEnabled = false; return; }
+
+           
+
+        }
     }
 }

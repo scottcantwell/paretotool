@@ -20,6 +20,8 @@ namespace ParetoTool.ViewModels
             _name = _project.Name ?? "New Project";
             _description  = _project.Description ?? string.Empty;
 
+            _dataSource = DataSource.Manual;
+
         }
 
         public string WindowTitle => _windowTitle;
@@ -46,7 +48,7 @@ namespace ParetoTool.ViewModels
         [NotifyPropertyChangedFor(nameof(DataSourceType))]
         private DataSource _dataSource  = DataSource.Manual;
 
-
+     
         public ProjectViewModel(string fileName)
         {
 
@@ -80,6 +82,7 @@ namespace ParetoTool.ViewModels
                 if (_project.Name != value)
                 {
                     _project.Name = value;
+                    Save = true;
                     OnPropertyChanged(nameof(ProjectName));
                 }
             }
