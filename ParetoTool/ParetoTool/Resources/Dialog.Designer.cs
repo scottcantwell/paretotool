@@ -77,5 +77,14 @@ namespace ParetoTool.Resources {
                 return ResourceManager.GetString("OPEN_FILE_DIALOG_TITLE", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save Pareto Studio Project.
+        /// </summary>
+        internal static string SAVE_PROJECT_FILE_DIALOG_TITLE {
+            get {
+                return ResourceManager.GetString("SAVE_PROJECT_FILE_DIALOG_TITLE", resourceCulture);
+            }
+        }
     }
 }

@@ -1,5 +1,4 @@
 ﻿using ParetoTool.Models;
-using ParetoTool.Resources;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
@@ -8,6 +7,7 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Shapes;
 using Application = System.Windows.Application;
+using ParetoTool.Views;
 
 namespace ParetoTool.Views;
 
@@ -333,6 +333,10 @@ public partial class StartWindow : Window
 
     private void CreateProject_Click(object sender, RoutedEventArgs e)
     {
+
+        ProjectWindow NewProject = new ProjectWindow();
+
+        NewProject.ShowDialog();
 
     }
 

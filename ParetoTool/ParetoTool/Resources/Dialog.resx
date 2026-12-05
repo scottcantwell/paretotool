@@ -123,4 +123,7 @@
   <data name="OPEN_FILE_DIALOG_TITLE" xml:space="preserve">
     <value>Open Pareto Studio Project</value>
   </data>
+  <data name="SAVE_PROJECT_FILE_DIALOG_TITLE" xml:space="preserve">
+    <value>Save Pareto Studio Project</value>
+  </data>
 </root>
