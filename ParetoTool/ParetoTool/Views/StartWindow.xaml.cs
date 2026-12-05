@@ -1,4 +1,6 @@
-﻿using ParetoTool.Models;
+﻿using Microsoft.Win32;
+using ParetoTool.Models;
+using ParetoTool.Views;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
@@ -7,7 +9,6 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Shapes;
 using Application = System.Windows.Application;
-using ParetoTool.Views;
 
 namespace ParetoTool.Views;
 
@@ -328,6 +329,22 @@ public partial class StartWindow : Window
 
     private void OpenProject_Click(object sender, RoutedEventArgs e)
     {
+
+        OpenFileDialog openFileDialog = new OpenFileDialog
+        {
+            Filter = ParetoTool.Resources.Dialog.FILE_DIALOG_PROJECT_FILE_FILTER,
+
+            InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+
+            Title = ParetoTool.Resources.Dialog.OPEN_FILE_DIALOG_TITLE
+        };
+
+        if (openFileDialog.ShowDialog() == true)
+        {
+            string filePath = openFileDialog.FileName;
+            MainWindow mainWindow = new MainWindow();
+            mainWindow.OpenProject(filePath);
+        }
 
     }
 
