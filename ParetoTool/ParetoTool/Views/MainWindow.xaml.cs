@@ -271,6 +271,7 @@ public partial class MainWindow : Window
 
     private void NewProject_Click(object sender, RoutedEventArgs e)
     {
+        
         InputItems.Clear();
         ParetoRows.Clear();
         Chart.SetData(ParetoRows);

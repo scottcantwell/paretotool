@@ -334,9 +334,21 @@ public partial class StartWindow : Window
     private void CreateProject_Click(object sender, RoutedEventArgs e)
     {
 
-        ProjectWindow NewProject = new ProjectWindow();
+        ProjectWindow newProject = new ProjectWindow();
 
-        NewProject.ShowDialog();
+        var result = newProject.ShowDialog();
+
+        if ((bool)result)
+        {
+
+            Close();
+
+            MainWindow mainWindow = new MainWindow();
+
+            mainWindow.Show();
+
+
+        }
 
     }
 

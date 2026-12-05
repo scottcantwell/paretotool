@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:ParetoTool.Views" xmlns:local1="clr-namespace:ParetoTool.Controls"
         mc:Ignorable="d"
         MinHeight="255"
-        Title="{Binding WindowTitle}" Height="275" Width="509" x:Name="ProjectWindowMain" Topmost="True" WindowStartupLocation="CenterScreen" ShowInTaskbar="False" ResizeMode="NoResize" DataContext="{Binding RelativeSource={RelativeSource Self}}">
+        Title="{Binding WindowTitle}" Height="286" Width="509" x:Name="ProjectWindowMain" Topmost="True" WindowStartupLocation="CenterScreen" ShowInTaskbar="False" ResizeMode="NoResize" DataContext="{Binding RelativeSource={RelativeSource Self}}">
     <Window.Resources>
         <Style x:Key="RoundedTextBox" TargetType="TextBox">
             <Setter Property="Background" Value="White"/>
@@ -69,7 +69,7 @@
         <local1:TagEditorControl Grid.Row="2" Grid.Column="1" x:Name="TagEditor" Margin="5,6,14,9" Tags="{Binding Tags}" />
         <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,43,12,35">
             <Button x:Name="SaveButton" Content="Save" Width="75" Height="30" Click="SaveProject_Click" IsEnabled="{Binding CanSave}"/>
-            <Button x:Name="CloseButton" Content="Close" Width="75" Height="30" Click="Close_Click" Margin="5,0,0,0"/>
+            <Button x:Name="CloseButton" Content="Close" Width="75" Height="30" Click="Close_Click" Margin="5,0,0,0" IsCancel="True"/>
         </StackPanel>
 
     </Grid>
