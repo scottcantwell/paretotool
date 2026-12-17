@@ -35,6 +35,17 @@
             }   
         }
 
+        internal static Project? LoadProject(string fileName)
+        {
+
+            Project project = new Project();
+
+            project.Load(fileName);
+
+            return project;
+
+          
+        }
     }
 
 }

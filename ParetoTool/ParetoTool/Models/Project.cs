@@ -3,7 +3,6 @@ using ParetoTool.Classes;
 using ParetoTool.Enums;
 using ParetoTool.Interfaces;
 using System.ComponentModel;
-using System.Windows.Data;
 
 namespace ParetoTool.Models
 {
@@ -12,7 +11,7 @@ namespace ParetoTool.Models
     /// Represents a project with properties for Id, Name, Description, and Author. 
     /// This class is used to encapsulate the details of a project within the ParetoTool application.
     /// </summary>
-    internal class Project : INotifyPropertyChanged
+    public class Project : INotifyPropertyChanged
     {
 
         private Guid _id = Guid.NewGuid();
@@ -42,13 +41,47 @@ namespace ParetoTool.Models
         /// Gets or sets the name of the project. This property is initialized to an empty string and can be set to a meaningful name for the project.
         /// </summary>
         [JsonProperty(PropertyName = "name")]
-        public string Name { get => _name; set => _name = value; }
+        public string Name
+        {
+            get
+            {
+                return _name;
+            }
+
+            set
+            {
+                _name = value;
+                OnPropertyChanged(nameof(Name));
+
+            }
+
+        }
+
+
+
         /// <summary>
         /// Gets or sets the description of the project. This property is initialized to an empty string and can be set to provide additional 
         /// context or details about the project.
         /// </summary>
         [JsonProperty(PropertyName = "description")]
-        public string Description { get => _description; set => _description = value; }
+        public string Description
+        { 
+            get
+            {
+                
+                return _description;  
+            
+            }
+
+            set
+            {
+
+                _description = value;
+                OnPropertyChanged(nameof(Description));
+
+            }
+
+        }
 
         /// <summary>
         /// Gets or sets the author of the project. This property is initialized to an empty string and can be set to indicate who 
@@ -203,6 +236,12 @@ namespace ParetoTool.Models
             
         }
 
+        /// <summary>
+        /// Loads project data from a JSON file and applies the deserialized values to the current instance.
+        /// </summary>
+        /// <remarks>Sets <c>FilePath</c> before reading the file. If deserialization returns <see
+        /// langword="null"/>, existing project property values remain unchanged except for <c>FilePath</c>.</remarks>
+        /// <param name="filePath">The path to the JSON file that contains the project data.</param>
         public void Load(string filePath)
         {
 

@@ -7,7 +7,7 @@ using System.Text.RegularExpressions;
 
 namespace ParetoTool.ViewModels
 {
-    internal partial class ProjectViewModel : ObservableObject
+    public partial class ProjectViewModel : ObservableObject
     {
         
         private Project _project;   
@@ -47,12 +47,12 @@ namespace ParetoTool.ViewModels
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(DataSourceType))]
         private DataSource _dataSource  = DataSource.Manual;
-
-     
-        public ProjectViewModel(string fileName)
+        public ProjectViewModel(Project project)
         {
 
-            //_project = ParetoTool.Models.ParetoTool.LoadProject(fileName);
+            _project = project;
+
+            _windowTitle = $"Pareto Tool - {_project.Name}";
 
         }
 
@@ -167,12 +167,12 @@ namespace ParetoTool.ViewModels
 
             //if (Tags.Any(t => t.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
             //{
-            //    TagInput = string.Empty;
+            //   // TagInput = string.Empty;
             //    return;
             //}
 
-            //Tags.Add(new Tag { Name = name });
-            //TagInput = string.Empty;
+            //Tags.Add(new Tag(name));
+           // TagInput = string.Empty;
         }
 
         [RelayCommand]
@@ -181,6 +181,14 @@ namespace ParetoTool.ViewModels
             Tags.Remove(tag);
         }
 
+        /// <summary>
+        /// Creates a new project identifier, prompts for a .pareto file name in the user's Documents folder using the
+        /// next available NewProject<n> pattern, saves the project, and updates project state.
+        /// </summary>
+        /// <remarks>After a successful save, resets the project, adds it to the application project list,
+        /// updates the window title, and marks the save state as not pending.</remarks>
+        /// <returns><see langword="true"/> when the project is saved; otherwise, <see langword="false"/> when the save dialog is
+        /// canceled.</returns>
         private bool SaveNewProject()
         {
           
@@ -237,8 +245,6 @@ namespace ParetoTool.ViewModels
 
             _windowTitle = $"Pareto Tool - {_project.Name}";
 
-            
-
             _save = false;
 
             return true;
@@ -277,15 +283,18 @@ namespace ParetoTool.ViewModels
 
             Project project = new Project();
 
-            project.Name = "";
-
-            //project.Id = null;
-
-            project.Description = "";
+            project.Load(fileName);
 
             _project = project;
 
-            _windowTitle = $"Pareto Tool - {_project.Name}";    
+            if (_project is null)
+            {
+
+                return;
+
+            }
+
+            
 
         }
 

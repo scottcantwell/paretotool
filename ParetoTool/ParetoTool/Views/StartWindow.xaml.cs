@@ -362,7 +362,6 @@ public partial class StartWindow : Window
 
             mainWindow.Show();
 
-
         }
 
     }

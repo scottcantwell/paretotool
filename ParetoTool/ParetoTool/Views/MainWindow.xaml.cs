@@ -3,6 +3,7 @@ using ParetoTool.Classes;
 using ParetoTool.Enums;
 using ParetoTool.Interfaces;
 using ParetoTool.Models;
+using ParetoTool.ViewModels;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Input;
@@ -98,6 +99,11 @@ public partial class MainWindow : Window
 
     }
 
+    /// <summary>
+    /// Opens a file dialog to select a project file and opens the selected project when the user confirms.
+    /// </summary>
+    /// <remarks>The dialog uses the configured project file filter and opens in the user's Documents
+    /// folder.</remarks>
     private void DisplayOpenProjectDialog()
     {
         OpenFileDialog openFileDialog = new OpenFileDialog
@@ -116,6 +122,13 @@ public partial class MainWindow : Window
         }
     }
 
+    /// <summary>
+    /// Loads a project from a JSON file, adds it to the application, refreshes input and Pareto data, and regenerates
+    /// the chart.
+    /// </summary>
+    /// <remarks>If the file cannot be deserialized or an error occurs while loading, an error message is
+    /// shown to the user.</remarks>
+    /// <param name="filePath">The full path to the project file to open.</param>
     public void OpenProject(string filePath)
     {
         try
@@ -457,6 +470,12 @@ public partial class MainWindow : Window
 
     private void EditProject_Click(object sender, RoutedEventArgs e)
     {
+
+        ProjectViewModel projectWindow = new ProjectViewModel(Models.ParetoTool.CurrentProject);
+
+        ProjectWindow project = new ProjectWindow();
+
+        project.ShowDialog();
 
     }
 
